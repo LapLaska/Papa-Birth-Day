@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Насколько ты похож на папу</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow--left" aria-hidden="true"></div>
+    <div class="page-glow page-glow--right" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <section class="card card--start" id="start-screen" aria-labelledby="game-title">
+        <p class="eyebrow">Семейная викторина</p>
+        <h1 id="game-title">Насколько ты похож на папу?</h1>
+        <p class="lead">
+          12 теплых семейных ситуаций, в каждой только один ответ отражает настоящий
+          папин стиль.
+        </p>
+
+        <div class="settings" aria-label="Настройки игры">
+          <h2>Настройки перед стартом</h2>
+          <div class="settings-grid">
+            <label class="setting">
+              <span>Бонус за верный ответ (%)</span>
+              <input
+                id="correct-delta"
+                type="number"
+                min="1"
+                max="100"
+                step="1"
+                inputmode="numeric"
+              />
+            </label>
+
+            <label class="setting">
+              <span>Штраф за ошибку (%)</span>
+              <input
+                id="wrong-delta"
+                type="number"
+                min="0"
+                max="100"
+                step="1"
+                inputmode="numeric"
+              />
+            </label>
+
+            <label class="setting">
+              <span>Общая громкость</span>
+              <input id="master-volume" type="range" min="0" max="100" step="1" />
+            </label>
+
+            <label class="setting">
+              <span>Громкость фона (BGM)</span>
+              <input id="bgm-volume" type="range" min="0" max="100" step="1" />
+            </label>
+
+            <label class="setting">
+              <span>Громкость эффектов (SFX)</span>
+              <input id="sfx-volume" type="range" min="0" max="100" step="1" />
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--large" id="start-btn" type="button">
+          Начать игру
+        </button>
+      </section>
+
+      <section class="card card--quiz hidden" id="quiz-screen" aria-live="polite">
+        <header class="quiz-top">
+          <p class="chip" id="question-counter">Вопрос 1 из 12</p>
+          <p class="chip chip--score">
+            Похожесть:
+            <strong id="score-value">0%</strong>
+          </p>
+        </header>
+
+        <h2 id="question-text"></h2>
+
+        <div class="answers" id="answers"></div>
+
+        <p class="feedback hidden" id="feedback"></p>
+
+        <button class="btn btn--primary hidden" id="next-btn" type="button" disabled>
+          Далее
+        </button>
+      </section>
+
+      <section class="card card--result hidden" id="result-screen" aria-live="polite">
+        <p class="eyebrow">Финал</p>
+        <h2 id="result-title"></h2>
+        <p class="result-score"><span id="final-score">0%</span></p>
+        <p class="result-text" id="result-text"></p>
+        <p class="result-stats" id="result-stats"></p>
+
+        <button class="btn btn--primary btn--large" id="restart-btn" type="button">
+          Сыграть снова
+        </button>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
